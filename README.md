@@ -44,3 +44,10 @@ An AI-powered agent system for Facebook automation, designed with security and e
 - Local-only credential storage.
 - Encrypted tunnel between components.
 - Zero storage of Facebook passwords.
+
+## UI/UX
+
+- **Browser Extension Popup**: Modern dark-themed interface for natural language task entry and status monitoring.
+- **Cloud Brain Dashboard**: Professional web-based dashboard for performance monitoring, memory management, and live execution logging.
+
+Generated designs are available in the `stitch` project.

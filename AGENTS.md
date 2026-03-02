@@ -17,3 +17,8 @@
 - Never store credentials in the codebase.
 - Use environment variables for sensitive information.
 - All communications between components should be encrypted.
+
+## UI/UX Standards
+
+- Use the styles defined in `browser_extension/src/popup.tsx` for extension updates.
+- The Cloud Brain dashboard resides in `cloud_brain/dashboard/index.html` and should follow the professional dark-theme aesthetic.
