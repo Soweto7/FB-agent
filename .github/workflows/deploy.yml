@@ -1,0 +1,40 @@
+name: Deploy Facebook AI Operator
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip install flake8 pytest
+          if [ -f cloud_brain/requirements.txt ]; then pip install -r cloud_brain/requirements.txt; fi
+          if [ -f local_executor/requirements.txt ]; then pip install -r local_executor/requirements.txt; fi
+      - name: Lint with flake8
+        run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+  build-docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build Cloud Brain Docker Image
+        run: docker build ./cloud_brain -t cloud-brain:latest
+
+  deploy:
+    needs: build-docker
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy Cloud Brain
+        run: echo "Deploying to cloud platform..."

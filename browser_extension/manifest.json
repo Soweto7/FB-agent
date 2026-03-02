@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook AI Operator",
+  "version": "1.0.0",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
