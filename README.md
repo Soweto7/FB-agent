@@ -51,3 +51,16 @@ An AI-powered agent system for Facebook automation, designed with security and e
 - **Cloud Brain Dashboard**: Professional web-based dashboard for performance monitoring, memory management, and live execution logging.
 
 Generated designs are available in the `stitch` project.
+
+## Self-Improving Engine
+
+The Cloud Brain is now equipped with a self-improvement module (`cloud_brain/self_improvement/`) that can:
+- Perform automated code reviews.
+- Suggest and apply refactorings.
+- Analyze system performance.
+
+## GitHub Integration
+
+The system now supports direct repository access for:
+- Automated commits of code improvements.
+- Creating branches and pull requests for human review.

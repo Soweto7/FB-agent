@@ -7,7 +7,21 @@ on:
     branches: [ main ]
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install Linting Tools
+        run: pip install flake8
+      - name: Run Flake8
+        run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
   test:
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -17,11 +31,13 @@ jobs:
           python-version: '3.11'
       - name: Install dependencies
         run: |
-          pip install flake8 pytest
+          pip install pytest fastapi httpx pydantic uvicorn playwright
           if [ -f cloud_brain/requirements.txt ]; then pip install -r cloud_brain/requirements.txt; fi
           if [ -f local_executor/requirements.txt ]; then pip install -r local_executor/requirements.txt; fi
-      - name: Lint with flake8
-        run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+      - name: Run Tests
+        run: |
+          export PYTHONPATH=$PYTHONPATH:/app/cloud_brain:/app/local_executor
+          pytest cloud_brain/tests local_executor/tests
 
   build-docker:
     needs: test
@@ -37,4 +53,4 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - name: Deploy Cloud Brain
-        run: echo "Deploying to cloud platform..."
+        run: echo "Deploying to cloud platform (AWS/GCP)..."

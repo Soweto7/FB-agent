@@ -22,3 +22,9 @@
 
 - Use the styles defined in `browser_extension/src/popup.tsx` for extension updates.
 - The Cloud Brain dashboard resides in `cloud_brain/dashboard/index.html` and should follow the professional dark-theme aesthetic.
+
+## Self-Improvement Guidelines
+
+- Add new analysis tools to `cloud_brain/self_improvement/`.
+- Ensure all automated improvements are reviewed via the `CodeReviewAgent`.
+- All repository interactions should use the `GitHubIntegration` class in `cloud_brain/github_utils.py`.
