@@ -9,8 +9,18 @@ const Popup = () => {
   ]);
 
   const sendCommand = async () => {
-    console.log("Sending command:", command);
-    // Logic to send command to local agent
+    try {
+      const response = await fetch('http://localhost:8001/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'high_level', params: { command } })
+      });
+      const data = await response.json();
+      setHistory([{ id: Date.now(), text: command, status: data.status }, ...history]);
+    } catch (err) {
+      console.error("Failed to execute:", err);
+      setIsConnected(false);
+    }
   };
 
   return (
@@ -48,7 +58,9 @@ const Popup = () => {
           {history.map(item => (
             <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #334155', fontSize: '13px' }}>
               <span>{item.text}</span>
-              <span style={{ color: '#22c55e' }}>✓</span>
+              <span style={{ color: item.status === 'success' ? '#22c55e' : '#ef4444' }}>
+                {item.status === 'success' ? '✓' : '✗'}
+              </span>
             </div>
           ))}
         </div>

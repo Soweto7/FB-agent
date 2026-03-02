@@ -1,0 +1,23 @@
+services:
+  cloud-brain:
+    build: ./cloud_brain
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    volumes:
+      - ./cloud_brain:/app
+      - cloud_brain_data:/app/data
+
+  local-executor:
+    build: ./local_executor
+    ports:
+      - "8001:8001"
+    environment:
+      - CLOUD_BRAIN_URL=http://cloud-brain:8000
+    volumes:
+      - ./local_executor:/app
+
+volumes:
+  cloud_brain_data:

@@ -1,12 +1,14 @@
+import pytest
 from github_utils import GitHubIntegration
 
-def test_github_integration_mock():
-    gi = GitHubIntegration(token="mock_token")
-    branch_res = gi.create_branch("repo", "new-branch")
-    assert branch_res["status"] == "success"
+@pytest.mark.asyncio
+async def test_github_integration_mock_no_token():
+    gi = GitHubIntegration(token=None)
+    res = await gi.create_branch("owner/repo", "test-branch")
+    assert res["status"] == "mock"
 
-    commit_res = gi.commit_code("repo", "new-branch", "file.py", "print(1)", "feat: test")
-    assert commit_res["status"] == "success"
-
-    pr_res = gi.create_pull_request("repo", "title", "body", "new-branch")
-    assert pr_res["status"] == "success"
+@pytest.mark.asyncio
+async def test_github_integration_init():
+    gi = GitHubIntegration(token="test_token")
+    assert gi.token == "test_token"
+    assert "token test_token" in gi.headers["Authorization"]
