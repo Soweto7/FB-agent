@@ -1,66 +1,77 @@
-# Facebook AI Operator
+# 🤖 Facebook AI Operator
 
-An AI-powered agent system for Facebook automation, designed with security and efficiency in mind.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)](https://reactjs.org/)
 
-## Architecture
+An advanced, self-improving AI agent system designed to automate Facebook interactions through natural language. This is primarily a **Browser Extension-first** project, supported by a powerful Cloud Brain and a Local Execution engine.
 
-- **Cloud Brain**: AI Planner + Memory Engine (Python, OpenAI).
-- **Local Executor**: Browser Automation Agent (Python, FastAPI, Playwright).
-- **Browser Extension**: React-based user interface (TypeScript).
+## 🌟 Intention
 
-## Getting Started
+The Facebook AI Operator is built to provide users with a seamless, "human-in-the-loop" automation experience. Instead of complex scripts, users simply tell the agent what they want to achieve (e.g., "Post a congratulatory message on John's wall for his new job"), and the agent handles the planning, navigation, and execution securely within the user's own browser session.
+
+## 🏗️ Architecture
+
+- **Cloud Brain** (Python/FastAPI): The "thinking" component. Uses OpenAI to translate natural language into structured execution plans and manages long-term memory.
+- **Local Executor** (Python/Playwright): The "doing" component. Handles direct browser interaction, maintaining persistent sessions and cookies for seamless Facebook access.
+- **Browser Extension** (React/TypeScript): The "interface". Provides a sleek, modern popup for users to command the agent and monitor its progress in real-time.
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Python 3.11+
-- Node.js & npm
-- Docker (for Cloud Brain)
+- **Python 3.11+**: For Cloud Brain and Local Executor.
+- **Node.js & npm**: For building the Browser Extension.
+- **OpenAI API Key**: Required for task planning and self-improvement features.
+- **GitHub Token**: Required for automated code improvement commits.
 
 ### Setup
 
-1. **Cloud Brain**:
+1. **Clone the Repository**:
    ```bash
-   cd cloud_brain
-   pip install -r requirements.txt
-   python main.py
+   git clone https://github.com/yourusername/facebook-ai-agent.git
+   cd facebook-ai-agent
    ```
 
-2. **Local Executor**:
+2. **Configure Environment**:
+   Copy `.env.example` to `.env` and fill in your keys.
+
+3. **Start the Backend Services**:
+   We recommend using Docker Compose for the easiest setup:
    ```bash
-   cd local_executor
-   pip install -r requirements.txt
-   python main.py
+   docker-compose up --build
+   ```
+   Alternatively, run them manually:
+   ```bash
+   # Terminal 1: Cloud Brain
+   cd cloud_brain && pip install -r requirements.txt && python main.py
+   # Terminal 2: Local Executor
+   cd local_executor && pip install -r requirements.txt && python main.py
    ```
 
-3. **Browser Extension**:
+4. **Build and Load the Browser Extension**:
    ```bash
    cd browser_extension
    npm install
    npm run build
    ```
+   - Open Chrome and navigate to `chrome://extensions/`.
+   - Enable **Developer mode**.
+   - Click **Load unpacked** and select the `browser_extension/dist` folder (or the root `browser_extension` folder if you haven't built yet).
 
-## Security
+## 🛡️ Security
 
-- Local-only credential storage.
-- Encrypted tunnel between components.
-- Zero storage of Facebook passwords.
+- **Local Session Persistence**: The Local Executor uses your local browser context, meaning it never needs to store your Facebook password.
+- **Encrypted Tunnels**: All communication between the extension and backend services is designed to be secure.
+- **Scoped Permissions**: The extension only requests the permissions necessary for task execution.
 
-## UI/UX
+## 🧠 Self-Improving Engine
 
-- **Browser Extension Popup**: Modern dark-themed interface for natural language task entry and status monitoring.
-- **Cloud Brain Dashboard**: Professional web-based dashboard for performance monitoring, memory management, and live execution logging.
+The agent doesn't just execute; it learns. The system can:
+- **Auto-Review**: Analyze its own execution logs to improve future planning.
+- **Auto-Refactor**: Optimize its own code and commit improvements back to GitHub.
+- **Performance Analysis**: Monitor efficiency and confidence scores via the Cloud Brain Dashboard.
 
-Generated designs are available in the `stitch` project.
+---
 
-## Self-Improving Engine
-
-The Cloud Brain is now equipped with a self-improvement module (`cloud_brain/self_improvement/`) that can:
-- Perform automated code reviews.
-- Suggest and apply refactorings.
-- Analyze system performance.
-
-## GitHub Integration
-
-The system now supports direct repository access for:
-- Automated commits of code improvements.
-- Creating branches and pull requests for human review.
+*Built with ❤️ for the AI community.*
